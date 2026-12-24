@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>CardOn – Đổi thẻ cào, nạp game và dịch vụ số</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              cardon: {
+                blue: "#dc2626",
+                green: "#dc2626",
+                navy: "#991b1b",
+                gray: "#6b7280",
+                orange: "#ff7a00",
+                light: "#f3f4f6",
+                border: "#e5e7eb",
+              },
+            },
+            maxWidth: { site: "1200px" },
+            boxShadow: { card: "0 4px 20px rgba(15, 23, 42, 0.06)" },
+            fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="font-sans">
+    <link rel="stylesheet" href="css/style.css" />
+    <div class="splash-screen" id="splash-screen" role="status" aria-live="polite">
+      <div class="splash-glow splash-glow--one"></div>
+      <div class="splash-glow splash-glow--two"></div>
+      <div class="splash-orbit" aria-hidden="true">
+        <span class="splash-orbit-ring"></span>
+        <span class="splash-orbit-ring splash-orbit-ring--inner"></span>
+        <span class="splash-orbit-dot"></span>
+      </div>
+      <div class="splash-content">
+        <div class="splash-logo">
+          <img
+            alt="CardOn.vn"
+            decoding="sync"
+            height="70"
+            src="./logo.png"
+            width="298"
+          />
+        </div>
+        <p class="splash-tagline">Đổi thẻ cào sang tiền mặt · Nhanh chóng &amp; an toàn</p>
+        <div class="splash-divider" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+        <div class="splash-progress" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+    <div class="top-marquee" aria-label="Thông tin đổi thẻ cào">
+      <div class="top-marquee-track">
+        <div class="exchange-intro">
+          <p>
+            <strong>CardOn</strong> là nền tảng trung gian hỗ trợ đổi thẻ cào điện thoại
+            (Viettel, Vinaphone, Mobifone) và thẻ game (Zing, Garena, Vcoin, Funcard, Scoin,
+            Appota, Gosu, Sohacoin, ...) sang tiền mặt rút về tài khoản ngân hàng hoặc ví điện tử
+            nhanh chóng.
+          </p>
+        </div>
+        <div class="exchange-intro" aria-hidden="true">
+          <p>
+            <strong>CardOn</strong> là nền tảng trung gian hỗ trợ đổi thẻ cào điện thoại
+            (Viettel, Vinaphone, Mobifone) và thẻ game (Zing, Garena, Vcoin, Funcard, Scoin,
+            Appota, Gosu, Sohacoin, ...) sang tiền mặt rút về tài khoản ngân hàng hoặc ví điện tử
+            nhanh chóng.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="flex min-h-screen flex-col">
+      <header
+        class="sticky top-0 z-50 border-b border-cardon-border bg-white/95 shadow-sm backdrop-blur"
+      >
+        <div class="site-container flex h-14 items-center gap-2 lg:gap-3">
+          <a class="relative flex h-11 w-[168px] shrink-0 items-center md:h-12 md:w-[196px]" href="#"
+            ><img
+              alt="CardOn.vn"
+              class="h-full w-full object-contain object-left text-transparent"
+              decoding="sync"
+              height="60"
+              src="./logo.png"
+              width="170"
+          /></a>
+          <nav class="hidden min-w-0 flex-1 items-center justify-center gap-0.5 lg:flex xl:gap-1">
+            <a
+              class="nav-link relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-sm font-semibold uppercase tracking-normal transition xl:px-2.5 xl:text-[15px] text-cardon-navy hover:bg-cardon-light hover:text-cardon-blue"
+              href="#popular-services"
+              ><svg aria-hidden="true" class="nav-link-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="5"></rect><path d="M2 10h20"></path></svg>Nạp Game</a
+            ><a
+              class="nav-link relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-sm font-semibold uppercase tracking-normal transition xl:px-2.5 xl:text-[15px] text-cardon-navy hover:bg-cardon-light hover:text-cardon-blue"
+              href="https://cardon.vn/the-game"
+              ><svg aria-hidden="true" class="nav-link-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M6 12h4"></path><path d="M8 10v4"></path><path d="M15 13h.01"></path><path d="M18 11h.01"></path><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258a1 1 0 0 0-.01-.152A4 4 0 0 0 17.32 5z"></path></svg>Thẻ Game</a
+            ><a
+              class="nav-link relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-sm font-semibold uppercase tracking-normal transition xl:px-2.5 xl:text-[15px] text-cardon-navy hover:bg-cardon-light hover:text-cardon-blue"
+              href="https://cardon.vn/the-dien-thoai"
+              ><svg aria-hidden="true" class="nav-link-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="20" rx="2" ry="2" width="14" x="5" y="2"></rect><path d="M12 18h.01"></path></svg>Thẻ Điện Thoại</a
+            ><a
+              class="nav-link relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-sm font-semibold uppercase tracking-normal transition xl:px-2.5 xl:text-[15px] text-cardon-navy hover:bg-cardon-light hover:text-cardon-blue"
+              href="https://cardon.vn/tin-tuc"
+              ><svg aria-hidden="true" class="nav-link-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9h8v9"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8z"></path></svg>Tin tức</a
+            >
+          </nav>
+          <div class="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <a
+              class="hidden rounded-lg px-2.5 py-1.5 text-[15px] font-semibold text-cardon-navy hover:text-cardon-blue sm:inline"
+              href="https://cardon.vn/login"
+              >Đăng nhập</a
+            ><a
+              class="hidden rounded-lg bg-cardon-blue px-4 py-2 text-[15px] font-semibold text-white hover:bg-cardon-navy sm:inline"
+              href="https://cardon.vn/register"
+              >Đăng ký</a
+            >
+            <div class="flex items-center gap-2 lg:hidden">
+              <a
+                aria-label="Tài khoản"
+                class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-cardon-border text-lg"
+                href="https://cardon.vn/login"
+                >🔔</a
+              ><button
+                aria-expanded="false"
+                aria-label="Mở menu"
+                aria-controls="mobile-menu"
+                class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-cardon-border"
+                type="button"
+              >
+                <svg class="menu-icon-open" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><svg class="menu-icon-close" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+<nav aria-label="Điều hướng di động" hidden id="mobile-menu">
+          <div class="mobile-nav-heading"><div><span class="mobile-nav-eyebrow">KHÁM PHÁ CARDON</span><h2>Dịch vụ của bạn</h2></div><button type="button" class="mobile-nav-close" aria-label="Đóng điều hướng"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+          <div class="mobile-nav-content">
+          <a class="mobile-nav-featured" href="#popular-services"><span class="mobile-nav-icon"><svg class="" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg></span><span class="mobile-nav-label">Nạp game<span class="mobile-nav-caption">Nhanh chóng · An toàn</span></span><svg class="mobile-nav-chevron" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+          <details class="mobile-nav-group mobile-nav-games"><summary><span class="mobile-nav-icon"><svg class="" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><path d="M7 5h10a4 4 0 0 1 4 3.5l1 7.5a3 3 0 0 1-5 2.5L14 16h-4l-3 2.5A3 3 0 0 1 2 16l1-7.5A4 4 0 0 1 7 5Z"/></svg></span><span class="mobile-nav-label">Thẻ Game<span class="mobile-nav-caption">Chọn thẻ, nạp ngay</span></span><span class="mobile-nav-count">8 loại</span><svg class="mobile-nav-chevron" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="mobile-nav-submenu"><a class="mobile-game-card" href="https://cardon.vn/the-game"><span class="mobile-game-image"><img src="./images/image-14.png" alt="Thẻ Garena" width="160" height="64" decoding="async" /></span><span class="mobile-game-title">Thẻ Garena<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></a><a class="mobile-game-card" href="https://cardon.vn/the-game"><span class="mobile-game-image"><img src="./images/topup/ZING.png" alt="Thẻ Zing" width="160" height="64" decoding="async" /></span><span class="mobile-game-title">Thẻ Zing<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></a><a class="mobile-game-card" href="https://cardon.vn/the-game"><span class="mobile-game-image"><img src="./images/image-16.png" alt="Thẻ Scoin" width="160" height="64" decoding="async" /></span><span class="mobile-game-title">Thẻ Scoin<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></a><a class="mobile-game-card" href="https://cardon.vn/the-game"><span class="mobile-game-image"><img src="./images/image-17.png" alt="Thẻ Vcoin" width="160" height="64" decoding="async" /></span><span class="mobile-game-title">Thẻ Vcoin<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></a><a class="mobile-game-card" href="https://cardon.vn/the-game"><span class="mobile-game-image"><img src="./images/image-18.png" alt="Thẻ Gosu" width="160" height="64" decoding="async" /></span><span class="mobile-game-title">Thẻ Gosu<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></a><a class="mobile-game-card" href="https://cardon.vn/the-game"><span class="mobile-game-image"><img src="./images/image-19.png" alt="Thẻ SohaCoin" width="160" height="64" decoding="async" /></span><span class="mobile-game-title">Thẻ SohaCoin<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></a><a class="mobile-game-card" href="https://cardon.vn/the-game"><span class="mobile-game-image"><img src="./images/image-20.png" alt="Thẻ Appota" width="160" height="64" decoding="async" /></span><span class="mobile-game-title">Thẻ Appota<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></a><a class="mobile-game-card" href="https://cardon.vn/the-game"><span class="mobile-game-image"><img src="./images/image-21.png" alt="Thẻ Kul Game" width="160" height="64" decoding="async" /></span><span class="mobile-game-title">Thẻ Kul Game<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></a><a class="mobile-nav-all" href="https://cardon.vn/the-game">Xem tất cả<svg class="" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a></div></details>
+          <details class="mobile-nav-group"><summary><span class="mobile-nav-icon"><svg class="" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4M12 18h.01"/></svg></span><span class="mobile-nav-label">Thẻ Điện Thoại</span><span class="mobile-nav-count">4 loại</span><svg class="mobile-nav-chevron" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="mobile-nav-submenu"><a href="https://cardon.vn/the-dien-thoai">Viettel<svg class="" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a><a href="https://cardon.vn/the-dien-thoai">Mobifone<svg class="" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a><a href="https://cardon.vn/the-dien-thoai">Vinaphone<svg class="" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a><a href="https://cardon.vn/the-dien-thoai">Vietnamobile<svg class="" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a><a class="mobile-nav-all" href="https://cardon.vn/the-dien-thoai">Xem tất cả<svg class="" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a></div></details>
+          <a class="mobile-nav-link" href="https://cardon.vn/tin-tuc"><span class="mobile-nav-icon"><svg class="" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h3M8 18h8"/></svg></span><span class="mobile-nav-label">Tin tức</span><svg class="mobile-nav-chevron" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+          </div>
+          <div class="mobile-nav-footer">
+            <a class="mobile-nav-login" href="https://cardon.vn/login"><svg class="" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Đăng nhập</a>
+          </div>
+        </nav>
+        <button class="mobile-nav-backdrop" id="mobile-nav-backdrop" aria-label="Đóng menu" type="button" hidden tabindex="-1"></button>
+      </header>
+      <main class="page-footer-gap w-full overflow-x-hidden md:pb-0">
+        <div class="pb-6 md:pb-8">
+          <div class="exchange-backdrop">
+            <section aria-labelledby="exchange-title" class="exchange-hero">
+              <div class="exchange-panel">
+                <div class="exchange-heading exchange-card-header">
+                  <h1 id="exchange-title">
+                    <span class="inline-flex flex-none items-center justify-center" aria-hidden="true"
+                      ><svg
+                        fill="none"
+                        height="1em"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.8"
+                        viewbox="0 0 24 24"
+                        width="1em"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path d="M20 7a8.5 8.5 0 0 0-14.4-1L3 9m0-5v5h5"></path>
+                        <path d="M4 17a8.5 8.5 0 0 0 14.4 1L21 15m0 5v-5h-5"></path></svg
+                    ></span>
+                    Đổi thẻ cào sang tiền mặt
+                  </h1>
+                  <a class="fee-link" href="#bang-phi">Xem bảng phí →</a>
+                </div>
+                <div aria-label="Hình thức đổi thẻ" class="exchange-tabs" role="tablist">
+                  <button
+                    aria-controls="exchange-body"
+                    aria-selected="true"
+                    id="single-tab"
+                    role="tab"
+                    type="button"
+                  >
+                    Đổi thẻ cào</button
+                  ><button
+                    aria-controls="exchange-body"
+                    aria-selected="false"
+                    id="multi-tab"
+                    role="tab"
+                    type="button"
+                  >
+                    Đổi nhiều thẻ
+                  </button>
+                </div>
+                <div
+                  aria-labelledby="single-tab"
+                  class="exchange-body"
+                  id="exchange-body"
+                  role="tabpanel"
+                >
+                  <form id="exchange-form">
+                    <div id="exchange-rows">
+                      <fieldset id="single-fields">
+                        <div class="exchange-row">
+                          <select aria-label="Loại thẻ">
+                            <option>Viettel</option>
+                          </select>
+                          <div class="input-paste-wrap">
+                            <input
+                              aria-label="Mã nạp (PIN)"
+                              autocomplete="off"
+                              placeholder="Mã nạp"
+                              required=""
+                            /><button
+                              aria-label="Dán mã nạp"
+                              class="paste-btn"
+                              title="Dán mã nạp"
+                              type="button"
+                            >
+                              <svg
+                                aria-hidden="true"
+                                fill="none"
+                                height="15"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="1.9"
+                                viewbox="0 0 24 24"
+                                width="15"
+                              >
+                                <rect height="11" rx="2" width="11" x="9" y="9"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                              </svg>
+                            </button>
+                          </div>
+                          <div class="input-paste-wrap">
+                            <input
+                              aria-label="Số Serial"
+                              autocomplete="off"
+                              placeholder="Serial"
+                              required=""
+                            /><button
+                              aria-label="Dán số Serial"
+                              class="paste-btn"
+                              title="Dán số Serial"
+                              type="button"
+                            >
+                              <svg
+                                aria-hidden="true"
+                                fill="none"
+                                height="15"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="1.9"
+                                viewbox="0 0 24 24"
+                                width="15"
+                              >
+                                <rect height="11" rx="2" width="11" x="9" y="9"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                              </svg>
+                            </button>
+                          </div>
+                          <select aria-label="Mệnh giá">
+                              <option>100.000đ</option></select>
+                              <button class="row-add" type="button">
+                                <svg
+                                  aria-hidden="true"
+                                  fill="none"
+                                  height="15"
+                                  stroke="currentColor"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  stroke-width="2.2"
+                                  viewbox="0 0 24 24"
+                                  width="15"
+                                >
+                                  <circle cx="12" cy="12" r="9"></circle>
+                                  <path d="M12 8v8M8 12h8"></path></svg
+                                ><span>Thêm</span>
+                              </button>
+                        </div>
+                      </fieldset>
+                      <fieldset disabled="" hidden="" id="multi-fields">
+                        <div class="bulk-layout">
+                          <div class="bulk-selects">
+                            <select aria-label="Loại thẻ đổi nhiều">
+                              <option>Viettel</option></select
+                            ><select aria-label="Mệnh giá đổi nhiều">
+                              <option>100.000đ</option>
+                            </select>
+                          </div>
+                          <textarea
+                            aria-label="Danh sách serial và mã thẻ"
+                            placeholder="Nhập serial mã thẻ cách nhau bằng 1 khoảng trống, mỗi thẻ cách nhau bởi 1 dòng"
+                            required=""
+                            rows="3"
+                          ></textarea>
+                        </div>
+                      </fieldset>
+                    </div>
+                    <label class="exchange-consent"
+                      ><input checked="" id="exchange-consent" required="" type="checkbox" />
+                      <span
+                        >Tôi đã đồng ý với
+                        <a href="https://cardon.vn/dieu-khoan-su-dung" rel="noopener" target="_blank"
+                          >điều khoản sử dụng</a
+                        >.</span
+                      ></label
+                    >
+                    <div class="exchange-actions">
+                      <button class="exchange-send" type="submit">
+                        <svg
+                          aria-hidden="true"
+                          class="exchange-send-icon"
+                          fill="none"
+                          height="16"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          viewBox="0 0 24 24"
+                          width="16"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path d="M22 2 11 13"></path>
+                          <path d="M22 2 15 22l-4-9-9-4Z"></path>
+                        </svg>
+                        GỬI NGAY
+                      </button>
+                    </div>
+                    <p hidden="" id="exchange-feedback" role="status"></p>
+                    <div
+                      aria-label="Lưu ý và quy định bảo mật giao dịch"
+                      class="exchange-notice"
+                      role="note"
+                    >
+                      <div class="exchange-notice-title">
+                        <svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="14"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2.1"
+                          viewbox="0 0 24 24"
+                          width="14"
+                        >
+                          <path
+                            d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+                          ></path>
+                          <line x1="12" x2="12" y1="9" y2="13"></line>
+                          <line x1="12" x2="12.01" y1="17" y2="17"></line>
+                        </svg>
+                        <span>Lưu ý &amp; Quy định bảo mật giao dịch</span>
+                      </div>
+                      <ul>
+                        <li>
+                          <strong>Sai mệnh giá:</strong> phạt <strong>-50%</strong> mệnh giá nhỏ hơn.
+                          <strong>Sai serial:</strong> không hỗ trợ khiếu nại.
+                        </li>
+                        <li>
+                          <strong>Thẻ hợp pháp:</strong> Chỉ tiếp nhận thẻ rõ nguồn gốc, kiểm duyệt tự
+                          động; từ chối xử lý và khóa tài khoản nếu vi phạm.
+                        </li>
+                      </ul>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="site-container content-flow">
+            <section aria-labelledby="fee-title" class="fee-section" id="bang-phi">
+              <div class="fee-heading">
+                <div><h2 id="fee-title"><svg aria-hidden="true" class="fee-title-icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><rect height="14" rx="2" width="20" x="2" y="5"></rect><path d="M2 10h20"></path><path d="M6 15h4"></path></svg>Bảng phí đổi thẻ cào</h2></div>
+                <div class="fee-date">Bảng phí ngày <time datetime="2026-12-23">23/12/2026</time></div>
+              </div>
+              <div aria-label="Loại thẻ trong bảng phí" class="fee-tabs" role="tablist">
+                <button
+                  aria-controls="fee-panel"
+                  aria-label="VIETTEL"
+                  aria-selected="true"
+                  data-fee-brand="VIETTEL"
+                  id="fee-viettel"
+                  role="tab"
+                  title="VIETTEL"
+                  type="button"
+                >
+                  <img alt="VIETTEL" decoding="sync" src="./images/fee-viettel.png" /></button
+                ><button
+                  aria-controls="fee-panel"
+                  aria-label="VINAPHONE"
+                  aria-selected="false"
+                  data-fee-brand="VINAPHONE"
+                  id="fee-vinaphone"
+                  role="tab"
+                  title="VINAPHONE"
+                  type="button"
+                >
+                  <img alt="VINAPHONE" decoding="sync" src="./images/fee-vinaphone.png" /></button
+                ><button
+                  aria-controls="fee-panel"
+                  aria-label="MOBIFONE"
+                  aria-selected="false"
+                  data-fee-brand="MOBIFONE"
+                  id="fee-mobifone"
+                  role="tab"
+                  title="MOBIFONE"
+                  type="button"
+                >
+                  <img alt="MOBIFONE" decoding="sync" src="./images/fee-mobifone.png" /></button
+                ><button
+                  aria-controls="fee-panel"
+                  aria-label="VIETNAMOBILE"
+                  aria-selected="false"
+                  data-fee-brand="VIETNAMOBILE"
+                  id="fee-vietnamobile"
+                  role="tab"
+                  title="VIETNAMOBILE"
+                  type="button"
+                >
+                  <img alt="VIETNAMOBILE" decoding="sync" src="./images/fee-vietnamobile.png" /></button
+                ><button
+                  aria-controls="fee-panel"
+                  aria-label="ZING"
+                  aria-selected="false"
+                  data-fee-brand="ZING"
+                  id="fee-zing"
+                  role="tab"
+                  title="ZING"
+                  type="button"
+                >
+                  <img alt="ZING" decoding="sync" src="./images/fee-zing.png" /></button
+                ><button
+                  aria-controls="fee-panel"
+                  aria-label="VCOIN"
+                  aria-selected="false"
+                  data-fee-brand="VCOIN"
+                  id="fee-vcoin"
+                  role="tab"
+                  title="VCOIN"
+                  type="button"
+                >
+                  <img alt="VCOIN" decoding="sync" src="./images/fee-vcoin.png" /></button
+                ><button
+                  aria-controls="fee-panel"
+                  aria-label="GARENA"
+                  aria-selected="false"
+                  data-fee-brand="GARENA"
+                  id="fee-garena"
+                  role="tab"
+                  title="GARENA"
+                  type="button"
+                >
+                  <img alt="GARENA" decoding="sync" src="./images/fee-garena.png" /></button
+                ><button
+                  aria-controls="fee-panel"
+                  aria-label="APPOTA"
+                  aria-selected="false"
+                  data-fee-brand="APPOTA"
+                  id="fee-appota"
+                  role="tab"
+                  title="APPOTA"
+                  type="button"
+                >
+                  <img alt="APPOTA" decoding="sync" src="./images/fee-appota.png" /></button
+                ><button
+                  aria-controls="fee-panel"
+                  aria-label="SCOIN"
+                  aria-selected="false"
+                  data-fee-brand="SCOIN"
+                  id="fee-scoin"
+                  role="tab"
+                  title="SCOIN"
+                  type="button"
+                >
+                  <img alt="SCOIN" decoding="sync" src="./images/fee-scoin.png" />
+                </button>
+              </div>
+              <div aria-labelledby="fee-viettel" id="fee-panel" role="tabpanel">
+                <div
+                  aria-label="Bảng phí Viettel, cuộn ngang để xem đủ mệnh giá"
+                  class="fee-table-scroll"
+                  tabindex="0"
+                >
+                  <table>
+                    <caption class="sr-only">
+                      Phí đổi thẻ Viettel theo mệnh giá, số liệu từ ảnh tham khảo
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Nhóm</th>
+                        <th scope="col">10.000đ</th>
+                        <th scope="col">20.000đ</th>
+                        <th scope="col">30.000đ</th>
+                        <th scope="col">50.000đ</th>
+                        <th scope="col">100.000đ</th>
+                        <th scope="col">200.000đ</th>
+                        <th scope="col">300.000đ</th>
+                        <th scope="col">500.000đ</th>
+                        <th scope="col">1.000.000đ</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Khách VIP</th>
+                        <td>21%</td>
+                        <td>21%</td>
+                        <td>21%</td>
+                        <td>16%</td>
+                        <td>16%</td>
+                        <td>16%</td>
+                        <td>16%</td>
+                        <td>18%</td>
+                        <td>18%</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Thành viên</th>
+                        <td>21%</td>
+                        <td>21%</td>
+                        <td>21%</td>
+                        <td>16%</td>
+                        <td>16%</td>
+                        <td>16%</td>
+                        <td>16%</td>
+                        <td>18%</td>
+                        <td>18%</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p hidden="" id="fee-unavailable"></p>
+              </div>
+            </section>
+            <section class="sm:hidden section-mobile-services" id="mobile-services">
+              <div class="grid grid-cols-2 gap-2">
+                <a
+                  class="group flex items-center gap-3 rounded-2xl border border-cardon-border bg-white px-3 py-3 shadow-[0_4px_14px_rgba(16,36,72,0.08)] transition-all duration-200 active:scale-[0.98] hover:border-cardon-blue/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-cardon-blue"
+                  href="#popular-services"
+                  ><span
+                    class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-sm ring-1 ring-black/5 bg-[#fff4ea] text-[#d97706] [&amp;_svg]:h-6 [&amp;_svg]:w-6"
+                    ><svg
+                      aria-hidden="true"
+                      class="h-[18px] w-[18px] md:h-[22px] md:w-[22px]"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.6"
+                      viewbox="0 0 24 24"
+                    >
+                      <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"></path></svg></span
+                  ><span class="min-w-0 flex-1"
+                    ><span
+                      class="block text-[14px] font-extrabold leading-snug text-cardon-navy sm:text-[15px]"
+                      >Nạp game</span
+                    ><span class="mt-0.5 block truncate text-[11px] leading-tight text-cardon-gray"
+                      >Trực tiếp</span
+                    ></span
+                  ><span
+                    aria-hidden="true"
+                    class="shrink-0 text-base font-light leading-none text-cardon-gray/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-cardon-blue"
+                    >›</span
+                  ></a
+                ><a
+                  class="group flex items-center gap-3 rounded-2xl border border-cardon-border bg-white px-3 py-3 shadow-[0_4px_14px_rgba(16,36,72,0.08)] transition-all duration-200 active:scale-[0.98] hover:border-cardon-blue/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-cardon-blue"
+                  href="https://cardon.vn/the-game"
+                  ><span
+                    class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-sm ring-1 ring-black/5 bg-[#f0e8ff] text-[#7c3aed] [&amp;_svg]:h-6 [&amp;_svg]:w-6"
+                    ><svg
+                      aria-hidden="true"
+                      class="h-[18px] w-[18px] md:h-[22px] md:w-[22px]"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      viewbox="0 0 24 24"
+                    >
+                      <path d="M6 12h4"></path>
+                      <path d="M8 10v4"></path>
+                      <path d="M15 13h.01"></path>
+                      <path d="M18 11h.01"></path>
+                      <path
+                        d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258a1 1 0 0 0-.01-.152A4 4 0 0 0 17.32 5z"
+                      ></path></svg></span
+                  ><span class="min-w-0 flex-1"
+                    ><span
+                      class="block text-[14px] font-extrabold leading-snug text-cardon-navy sm:text-[15px]"
+                      >Thẻ game</span
+                    ><span class="mt-0.5 block truncate text-[11px] leading-tight text-cardon-gray"
+                      >Nạp nhanh</span
+                    ></span
+                  ><span
+                    aria-hidden="true"
+                    class="shrink-0 text-base font-light leading-none text-cardon-gray/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-cardon-blue"
+                    >›</span
+                  ></a
+                ><a
+                  class="group flex items-center gap-3 rounded-2xl border border-cardon-border bg-white px-3 py-3 shadow-[0_4px_14px_rgba(16,36,72,0.08)] transition-all duration-200 active:scale-[0.98] hover:border-cardon-blue/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-cardon-blue"
+                  href="https://cardon.vn/the-dien-thoai"
+                  ><span
+                    class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-sm ring-1 ring-black/5 bg-[#e8f5ef] text-cardon-blue [&amp;_svg]:h-6 [&amp;_svg]:w-6"
+                    ><svg
+                      aria-hidden="true"
+                      class="h-[18px] w-[18px] md:h-[22px] md:w-[22px]"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      viewbox="0 0 24 24"
+                    >
+                      <rect height="20" rx="2" ry="2" width="14" x="5" y="2"></rect>
+                      <path d="M12 18h.01"></path></svg></span
+                  ><span class="min-w-0 flex-1"
+                    ><span
+                      class="block text-[14px] font-extrabold leading-snug text-cardon-navy sm:text-[15px]"
+                      >Thẻ điện thoại</span
+                    ><span class="mt-0.5 block truncate text-[11px] leading-tight text-cardon-gray"
+                      >An toàn</span
+                    ></span
+                  ><span
+                    aria-hidden="true"
+                    class="shrink-0 text-base font-light leading-none text-cardon-gray/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-cardon-blue"
+                    >›</span
+                  ></a
+                >
+              </div>
+            </section>
+            <section
+              class="hidden gap-3 sm:grid sm:grid-cols-2 xl:grid-cols-3 section-services"
+              id="services"
+            >
+              <a class="service-card service-card-featured" href="#popular-services"
+                ><div class="service-overlay"></div>
+                <div class="service-copy">
+                  <h2 class="service-title">Nạp game</h2>
+                  <p class="service-description">Nạp game trực tiếp nhanh chóng, an toàn, tiện lợi</p>
+                  <div class="mt-auto pt-2"><span class="service-cta">Nạp ngay →</span></div>
+                </div>
+                <span class="service-card-icon" aria-hidden="true"
+                  ><svg
+                    fill="none"
+                    height="56"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.6"
+                    viewbox="0 0 24 24"
+                    width="56"
+                  >
+                    <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"></path></svg></span></a
+              ><a class="service-card service-card-games" href="https://cardon.vn/the-game"
+                ><div class="service-overlay"></div>
+                <div class="service-copy">
+                  <h2 class="service-title">Thẻ game</h2>
+                  <p class="service-description">Nạp game nhanh chóng, dễ dàng lựa chọn</p>
+                  <div class="mt-auto pt-2"><span class="service-cta">Mua ngay →</span></div>
+                </div></a
+              ><a class="service-card service-card-phones" href="https://cardon.vn/the-dien-thoai"
+                ><div class="service-overlay"></div>
+                <div class="service-copy">
+                  <h2 class="service-title">Thẻ điện thoại</h2>
+                  <p class="service-description">Mua thẻ điện thoại tiện lợi, an toàn</p>
+                  <div class="mt-auto pt-2"><span class="service-cta">Mua ngay →</span></div>
+                </div></a
+              >
+            </section>
+            <section class="section-games" id="games">
+              <div class="section-heading">
+                <h2 class="section-title">
+                  <span class="inline-flex shrink-0 text-cardon-blue"
+                    ><svg
+                      aria-hidden="true"
+                      class="h-[18px] w-[18px] md:h-[22px] md:w-[22px]"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      viewbox="0 0 24 24"
+                    >
+                      <path d="M6 12h4"></path>
+                      <path d="M8 10v4"></path>
+                      <path d="M15 13h.01"></path>
+                      <path d="M18 11h.01"></path>
+                      <path
+                        d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258a1 1 0 0 0-.01-.152A4 4 0 0 0 17.32 5z"
+                      ></path></svg></span
+                  >Mua thẻ game nhanh
+                </h2>
+                <a class="section-link" href="https://cardon.vn/the-game">Xem tất cả →</a>
+              </div>
+              <div class="grid grid-cols-4 gap-2 sm:grid-cols-4 xl:grid-cols-8">
+                <a
+                  aria-label="Garena Card"
+                  class="relative flex h-[72px] items-center justify-center rounded-xl border border-cardon-border bg-white px-2 transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-cardon-blue brand-card"
+                  href="https://cardon.vn/the-game"
+                  ><div class="flex h-11 w-full items-center justify-center">
+                    <span class="inline-flex items-center justify-center h-12 w-[5.5rem]"
+                      ><img
+                        alt=""
+                        aria-hidden="true"
+                        class="max-h-[85%] max-w-[85%] object-contain text-transparent"
+                        decoding="sync"
+                        height="64"
+                        src="./images/image-14.png"
+                        width="160"
+                    /></span></div></a
+                ><a
+                  aria-label="Zing Card"
+                  class="relative flex h-[72px] items-center justify-center rounded-xl border border-cardon-border bg-white px-2 transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-cardon-blue brand-card"
+                  href="https://cardon.vn/the-game"
+                  ><div class="flex h-11 w-full items-center justify-center">
+                    <span class="inline-flex items-center justify-center h-12 w-[5.5rem]"
+                      ><img
+                        alt=""
+                        aria-hidden="true"
+                        class="max-h-[85%] max-w-[85%] object-contain text-transparent"
+                        decoding="sync"
+                        height="64"
+                        src="./images/topup/ZING.png"
+                        width="160"
+                    /></span></div></a
+                ><a
+                  aria-label="Scoin"
+                  class="relative flex h-[72px] items-center justify-center rounded-xl border border-cardon-border bg-white px-2 transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-cardon-blue brand-card"
+                  href="https://cardon.vn/the-game"
+                  ><div class="flex h-11 w-full items-center justify-center">
+                    <span class="inline-flex items-center justify-center h-12 w-[5.5rem]"
+                      ><img
+                        alt=""
+                        aria-hidden="true"
+                        class="max-h-[85%] max-w-[85%] object-contain text-transparent"
+                        decoding="sync"
+                        height="64"
+                        src="./images/image-16.png"
+                        width="160"
+                    /></span></div></a
+                ><a
+                  aria-label="Vcoin Card"
+                  class="relative flex h-[72px] items-center justify-center rounded-xl border border-cardon-border bg-white px-2 transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-cardon-blue brand-card"
+                  href="https://cardon.vn/the-game"
+                  ><div class="flex h-11 w-full items-center justify-center">
+                    <span class="inline-flex items-center justify-center h-12 w-[5.5rem]"
+                      ><img
+                        alt=""
+                        aria-hidden="true"
+                        class="max-h-[85%] max-w-[85%] object-contain text-transparent"
+                        decoding="sync"
+                        height="64"
+                        src="./images/image-17.png"
+                        width="160"
+                    /></span></div></a
+                ><a
+                  aria-label="Gosu Card"
+                  class="relative flex h-[72px] items-center justify-center rounded-xl border border-cardon-border bg-white px-2 transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-cardon-blue brand-card"
+                  href="https://cardon.vn/the-game"
+                  ><div class="flex h-11 w-full items-center justify-center">
+                    <span class="inline-flex items-center justify-center h-12 w-[5.5rem]"
+                      ><img
+                        alt=""
+                        aria-hidden="true"
+                        class="max-h-[85%] max-w-[85%] object-contain text-transparent"
+                        decoding="sync"
+                        height="64"
+                        src="./images/image-18.png"
+                        width="160"
+                    /></span></div></a
+                ><a
+                  aria-label="SohaCoin"
+                  class="relative flex h-[72px] items-center justify-center rounded-xl border border-cardon-border bg-white px-2 transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-cardon-blue brand-card"
+                  href="https://cardon.vn/the-game"
+                  ><div class="flex h-11 w-full items-center justify-center">
+                    <span class="inline-flex items-center justify-center h-12 w-[5.5rem]"
+                      ><img
+                        alt=""
+                        aria-hidden="true"
+                        class="max-h-[85%] max-w-[85%] object-contain text-transparent"
+                        decoding="sync"
+                        height="64"
+                        src="./images/image-19.png"
+                        width="160"
+                    /></span></div></a
+                ><a
+                  aria-label="Appota Card"
+                  class="relative flex h-[72px] items-center justify-center rounded-xl border border-cardon-border bg-white px-2 transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-cardon-blue brand-card"
+                  href="https://cardon.vn/the-game"
+                  ><div class="flex h-11 w-full items-center justify-center">
+                    <span class="inline-flex items-center justify-center h-12 w-[5.5rem]"
+                      ><img
+                        alt=""
+                        aria-hidden="true"
+                        class="max-h-[85%] max-w-[85%] object-contain text-transparent"
+                        decoding="sync"
+                        height="64"
+                        src="./images/image-20.png"
+                        width="160"
+                    /></span></div></a
+                ><a
+                  aria-label="Kul Game"
+                  class="relative flex h-[72px] items-center justify-center rounded-xl border border-cardon-border bg-white px-2 transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-cardon-blue brand-card"
+                  href="https://cardon.vn/the-game"
+                  ><div class="flex h-11 w-full items-center justify-center">
+                    <span class="inline-flex items-center justify-center h-12 w-[5.5rem]"
+                      ><img
+                        alt=""
+                        aria-hidden="true"
+                        class="max-h-[85%] max-w-[85%] object-contain text-transparent"
+                        decoding="sync"
+                        height="64"
+                        src="./images/image-21.png"
+                        width="160"
+                    /></span></div
+                ></a>
+              </div>
+            </section>
+            <section class="grid gap-6 section-phones" id="phones">
+              <section>
+                <div class="section-heading">
+                  <h2 class="section-title">
+                    <span class="inline-flex shrink-0 text-cardon-blue"
+                      ><svg
+                        aria-hidden="true"
+                        class="h-[18px] w-[18px] md:h-[22px] md:w-[22px]"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.5"
+                        viewbox="0 0 24 24"
+                      >
+                        <rect height="20" rx="2" ry="2" width="14" x="5" y="2"></rect>
+                        <path d="M12 18h.01"></path></svg></span
+                    >Mua thẻ điện thoại
+                  </h2>
+                  <a class="section-link" href="https://cardon.vn/the-dien-thoai">Xem tất cả →</a>
+                </div>
+                <div class="grid grid-cols-4 gap-2 sm:grid-cols-4 xl:grid-cols-8 phone-card-grid">
+                  <a
+                    aria-label="Viettel Card"
+                    class="relative flex h-[72px] items-center justify-center rounded-xl border border-cardon-border bg-white px-2 transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-cardon-blue brand-card"
+                    href="https://cardon.vn/the-dien-thoai"
+                    ><div class="flex h-11 w-full items-center justify-center">
+                      <span class="inline-flex items-center justify-center h-12 w-[5.5rem]"
+                        ><img
+                          alt=""
+                          aria-hidden="true"
+                          class="max-h-[85%] max-w-[85%] object-contain text-transparent"
+                          decoding="sync"
+                          height="64"
+                          src="./images/image-22.png"
+                          width="160"
+                      /></span></div></a
+                  ><a
+                    aria-label="Mobifone"
+                    class="relative flex h-[72px] items-center justify-center rounded-xl border border-cardon-border bg-white px-2 transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-cardon-blue brand-card"
+                    href="https://cardon.vn/the-dien-thoai"
+                    ><div class="flex h-11 w-full items-center justify-center">
+                      <span class="inline-flex items-center justify-center h-12 w-[5.5rem]"
+                        ><img
+                          alt=""
+                          aria-hidden="true"
+                          class="max-h-[85%] max-w-[85%] object-contain text-transparent"
+                          decoding="sync"
+                          height="64"
+                          src="./images/image-23.png"
+                          width="160"
+                      /></span></div></a
+                  ><a
+                    aria-label="Vinaphone"
+                    class="relative flex h-[72px] items-center justify-center rounded-xl border border-cardon-border bg-white px-2 transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-cardon-blue brand-card"
+                    href="https://cardon.vn/the-dien-thoai"
+                    ><div class="flex h-11 w-full items-center justify-center">
+                      <span class="inline-flex items-center justify-center h-12 w-[5.5rem]"
+                        ><img
+                          alt=""
+                          aria-hidden="true"
+                          class="max-h-[85%] max-w-[85%] object-contain text-transparent"
+                          decoding="sync"
+                          height="64"
+                          src="./images/image-24.png"
+                          width="160"
+                      /></span></div></a
+                  ><a
+                    aria-label="Vietnamobile"
+                    class="relative flex h-[72px] items-center justify-center rounded-xl border border-cardon-border bg-white px-2 transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-cardon-blue brand-card"
+                    href="https://cardon.vn/the-dien-thoai"
+                    ><div class="flex h-11 w-full items-center justify-center">
+                      <span class="inline-flex items-center justify-center h-12 w-[5.5rem]"
+                        ><img
+                          alt=""
+                          aria-hidden="true"
+                          class="max-h-[85%] max-w-[85%] object-contain text-transparent"
+                          decoding="sync"
+                          height="64"
+                          src="./images/image-25.png"
+                          width="160"
+                      /></span></div
+                  ></a>
+                </div>
+              </section>
+            </section>
+            <section aria-labelledby="topup-title" class="topup-section" id="nap-topup">
+              <div class="section-heading">
+                <h2 class="section-title" id="topup-title">
+                  <span class="inline-flex shrink-0 text-cardon-blue"
+                    ><svg
+                      aria-hidden="true"
+                      class="h-[18px] w-[18px] md:h-[22px] md:w-[22px]"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      viewbox="0 0 24 24"
+                    >
+                      <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"></path>
+                    </svg></span
+                  >Nạp game nhanh
+                </h2>
+                <a class="section-link" href="https://doithe365.com/">Xem tất cả →</a>
+              </div>
+              <div class="topup-grid">
+                <a class="brand-card topup-card" href="https://doithe365.com/recharge/nap-so-garena">
+                  <img alt="Nạp Sò Garena" decoding="sync" height="54" src="./images/topup/so.png" width="120" />
+                </a>
+                <a class="brand-card topup-card" href="https://doithe365.com/recharge/nap-free-fire">
+                  <img style="max-height: 40px !important;" alt="Nạp Free Fire" decoding="sync" height="54" src="./images/topup/freefire.png" width="120" />
+                </a>
+                <a class="brand-card topup-card" href="https://doithe365.com/recharge/lien-quan-mobile">
+                  <img style="max-height: 44px !important;" alt="Nạp Liên Quân Mobile" decoding="sync" height="54" src="./images/topup/lien-quan.png" width="120" />
+                </a>
+                <a class="brand-card topup-card fc-mobile-card" href="https://doithe365.com/recharge/fc-mobile">
+                  <img style="max-height: 30px !important;" alt="Nạp FC Mobile" decoding="sync" height="54" src="./images/topup/fc-mobile-1.png" width="120" />
+                </a>
+                <a class="brand-card topup-card fc-mobile-card" href="https://doithe365.com/recharge/fc-mobile">
+                  <img style="max-height: 38px !important;" alt="Nạp FC online" decoding="sync" height="54" src="./images/topup/fc-online.png" width="120" />
+                </a>
+                <a class="brand-card topup-card zing-card" href="https://doithe365.com/recharge/nap-game-zing-vng">
+                  <img style="max-height: 36px !important;" alt="Nạp Game Zing" decoding="sync" height="40" src="./images/topup/ZING.png" width="120" />
+                </a>
+                <a class="brand-card topup-card" href="https://doithe365.com/recharge/nap-game-vtc">
+                  <img style="max-height: 40px !important;" alt="Nạp Game VTC" decoding="sync" height="54" src="./images/topup/7-vcoin-1-1.png" width="120" />
+                </a>
+              </div>
+            </section>
+            <section class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4 section-benefits" id="benefits">
+              <div
+                class="flex items-center gap-3 rounded-2xl border border-cardon-border bg-white p-3 shadow-card transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md sm:p-4"
+              >
+                <span
+                  class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-cardon-blue/10 text-cardon-blue"
+                  ><svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24">
+                    <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"></path></svg
+                ></span>
+                <div>
+                  <h3 class="font-bold text-cardon-navy">Giao mã tức thì</h3>
+                  <p class="text-sm text-cardon-gray">Nhận thẻ ngay sau thanh toán</p>
+                </div>
+              </div>
+              <div
+                class="flex items-center gap-3 rounded-2xl border border-cardon-border bg-white p-3 shadow-card transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md sm:p-4"
+              >
+                <span
+                  class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-cardon-green/10 text-cardon-green"
+                  ><svg aria-hidden="true" class="h-6 w-6" fill="none" viewbox="0 0 24 24">
+                    <path
+                      d="M12 3 5 6v6c0 4.2 2.8 7.2 7 8.5 4.2-1.3 7-4.3 7-8.5V6l-7-3Z"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                    ></path>
+                    <path
+                      d="m9 12 2 2 4-4"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-width="1.8"
+                    ></path></svg
+                ></span>
+                <div>
+                  <h3 class="font-bold text-cardon-navy">Thanh toán an toàn</h3>
+                  <p class="text-sm text-cardon-gray">QR ngân hàng &amp; chuyển khoản bảo mật</p>
+                </div>
+              </div>
+              <div
+                class="flex items-center gap-3 rounded-2xl border border-cardon-border bg-white p-3 shadow-card transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md sm:p-4"
+              >
+                <span
+                  class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-cardon-blue/10 text-cardon-blue"
+                  >                  <img
+                    alt=""
+                    aria-hidden="true"
+                    class="h-6 w-6 object-contain"
+                    decoding="sync"
+                    height="24"
+                    src="./svg/footer_service.svg"
+                    width="24"
+                  /></span>
+                <div>
+                  <h3 class="font-bold text-cardon-navy">Hỗ trợ 24/7</h3>
+                  <p class="text-sm text-cardon-gray">Luôn sẵn sàng hỗ trợ bạn</p>
+                </div>
+              </div>
+              <div
+                class="flex items-center gap-3 rounded-2xl border border-cardon-border bg-white p-3 shadow-card transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md sm:p-4"
+              >
+                <span
+                  class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-yellow-100 text-yellow-500"
+                  ><svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24">
+                    <path
+                      d="m12 3 2.2 6.4H21l-5.4 4 2 6.6L12 16.8 6.4 20l2-6.6L3 9.4h6.8L12 3Z"
+                    ></path></svg
+                ></span>
+                <div>
+                  <h3 class="font-bold text-cardon-navy">Uy tín hàng đầu</h3>
+                  <p class="text-sm text-cardon-gray">Nền tảng phân phối số 1</p>
+                </div>
+              </div>
+            </section>
+            <section class="overflow-x-hidden section-news" id="news">
+              <div class="section-heading">
+                <h2 class="section-title">
+                  <span class="inline-flex shrink-0 text-cardon-blue"
+                    ><svg
+                      aria-hidden="true"
+                      class="h-[18px] w-[18px] md:h-[22px] md:w-[22px]"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9h8v9"></path>
+                      <path d="M18 14h-8"></path>
+                      <path d="M15 18h-5"></path>
+                      <path d="M10 6h8v4h-8z"></path>
+                    </svg></span
+                  >Tin tức mới nhất
+                </h2>
+                <a class="section-link" href="https://cardon.vn/tin-tuc">Xem tất cả →</a>
+              </div>
+              <div class="flex flex-col gap-2.5 md:hidden">
+                <a
+                  class="group flex min-w-0 gap-3 news-card-mobile rounded-xl border border-cardon-border bg-white p-2.5 shadow-sm transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md"
+                  href="https://cardon.vn/tin-tuc/the-game/nap-game-bang-ma-the-hay-nap-truc-tiep"
+                  ><div
+                    class="relative shrink-0 overflow-hidden rounded-lg bg-cardon-light h-14 w-[4.5rem] rounded-lg"
+                  >
+                    <img
+                      alt="Nạp game bằng mã thẻ hay nạp trực tiếp?"
+                      class="object-cover absolute inset-0 h-full w-full text-transparent"
+                      decoding="sync"
+                      src="./images/news-nap-game-bang-ma-the-hay-nap-truc-tiep.webp"
+                    />
+                  </div>
+                  <div class="min-w-0 flex-1 py-0.5">
+                    <span
+                      class="mb-1 inline-flex w-fit rounded px-1.5 py-px text-[10px] font-bold uppercase tracking-wide text-white bg-cardon-blue news-badge news-badge"
+                      >Thẻ game</span
+                    >
+                    <h3
+                      class="line-clamp-2 text-sm font-semibold leading-[1.35] text-cardon-navy group-hover:text-cardon-blue"
+                    >
+                      Nạp game bằng mã thẻ hay nạp trực tiếp?
+                    </h3>
+                    <time class="mt-1 block text-xs text-[#6B7280]">4 tháng 8, 2026</time>
+                  </div></a
+                ><a
+                  class="group flex min-w-0 gap-3 news-card-mobile rounded-xl border border-cardon-border bg-white p-2.5 shadow-sm transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md"
+                  href="https://cardon.vn/tin-tuc/the-game/mua-the-garena-online-nhanh-tien-va-an-toan"
+                  ><div
+                    class="relative shrink-0 overflow-hidden rounded-lg bg-cardon-light h-14 w-[4.5rem] rounded-lg"
+                  >
+                    <img
+                      alt="1. Mua thẻ Garena online và cách nhận mã"
+                      class="object-cover absolute inset-0 h-full w-full text-transparent"
+                      decoding="sync"
+                      src="./images/news-1-mua-the-garena-online-va-cach-nhan-ma.webp"
+                    />
+                  </div>
+                  <div class="min-w-0 flex-1 py-0.5">
+                    <span
+                      class="mb-1 inline-flex w-fit rounded px-1.5 py-px text-[10px] font-bold uppercase tracking-wide text-white bg-cardon-blue news-badge news-badge"
+                      >Thẻ game</span
+                    >
+                    <h3
+                      class="line-clamp-2 text-sm font-semibold leading-[1.35] text-cardon-navy group-hover:text-cardon-blue"
+                    >
+                      1. Mua thẻ Garena online và cách nhận mã
+                    </h3>
+                    <time class="mt-1 block text-xs text-[#6B7280]">3 tháng 10, 2026</time>
+                  </div></a
+                ><a
+                  class="group flex min-w-0 gap-3 news-card-mobile rounded-xl border border-cardon-border bg-white p-2.5 shadow-sm transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md"
+                  href="https://cardon.vn/tin-tuc/the-game/mua-the-zing-online-nhanh-tien-va-de-kiem-tra"
+                  ><div
+                    class="relative shrink-0 overflow-hidden rounded-lg bg-cardon-light h-14 w-[4.5rem] rounded-lg"
+                  >
+                    <img
+                      alt="Mua thẻ Zing online nhanh, tiện và dễ kiểm tra"
+                      class="object-cover absolute inset-0 h-full w-full text-transparent"
+                      decoding="sync"
+                      src="./images/news-mua-the-zing-online-nhanh-tien-va-de-kiem-.webp"
+                    />
+                  </div>
+                  <div class="min-w-0 flex-1 py-0.5">
+                    <span
+                      class="mb-1 inline-flex w-fit rounded px-1.5 py-px text-[10px] font-bold uppercase tracking-wide text-white bg-cardon-blue news-badge news-badge"
+                      >Thẻ game</span
+                    >
+                    <h3
+                      class="line-clamp-2 text-sm font-semibold leading-[1.35] text-cardon-navy group-hover:text-cardon-blue"
+                    >
+                      Mua thẻ Zing online nhanh, tiện và dễ kiểm tra
+                    </h3>
+                    <time class="mt-1 block text-xs text-[#6B7280]">2 tháng 10, 2026</time>
+                  </div></a
+                ><a
+                  class="group flex min-w-0 gap-3 news-card-mobile rounded-xl border border-cardon-border bg-white p-2.5 shadow-sm transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md"
+                  href="https://cardon.vn/tin-tuc/the-game/chon-menh-gia-the-game-bao-nhieu-la-vua-du"
+                  ><div
+                    class="relative shrink-0 overflow-hidden rounded-lg bg-cardon-light h-14 w-[4.5rem] rounded-lg"
+                  >
+                    <img
+                      alt="Chọn Mệnh Giá Thẻ Game Bao Nhiêu Là Vừa Đủ?"
+                      class="object-cover absolute inset-0 h-full w-full text-transparent"
+                      decoding="sync"
+                      src="./images/news-chon-menh-gia-the-game-bao-nhieu-la-vua-u.webp"
+                    />
+                  </div>
+                  <div class="min-w-0 flex-1 py-0.5">
+                    <span
+                      class="mb-1 inline-flex w-fit rounded px-1.5 py-px text-[10px] font-bold uppercase tracking-wide text-white bg-cardon-blue news-badge news-badge"
+                      >Thẻ game</span
+                    >
+                    <h3
+                      class="line-clamp-2 text-sm font-semibold leading-[1.35] text-cardon-navy group-hover:text-cardon-blue"
+                    >
+                      Chọn Mệnh Giá Thẻ Game Bao Nhiêu Là Vừa Đủ?
+                    </h3>
+                    <time class="mt-1 block text-xs text-[#6B7280]">21 tháng 9, 2026</time>
+                  </div></a
+                >
+              </div>
+              <div class="hidden gap-4 md:grid md:grid-cols-2 lg:grid-cols-4">
+                <a
+                  class="group flex flex-col overflow-hidden rounded-2xl border border-cardon-border bg-white shadow-card transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md"
+                  href="https://cardon.vn/tin-tuc/the-game/nap-game-bang-ma-the-hay-nap-truc-tiep"
+                  ><div class="relative aspect-[16/10] overflow-hidden rounded-t-xl bg-cardon-light">
+                    <img
+                      alt="Nạp game bằng mã thẻ hay nạp trực tiếp?"
+                      class="object-cover absolute inset-0 h-full w-full text-transparent"
+                      decoding="sync"
+                      height="174"
+                      src="./images/news-nap-game-bang-ma-the-hay-nap-truc-tiep.webp"
+                      width="278"
+                    />
+                  </div>
+                  <div class="flex flex-1 flex-col p-3">
+                    <span
+                      class="mb-2 inline-flex w-fit rounded-md px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white bg-cardon-blue news-badge news-badge"
+                      >Thẻ game</span
+                    >
+                    <h3
+                      class="line-clamp-2 text-sm font-semibold leading-snug text-cardon-navy group-hover:text-cardon-blue"
+                    >
+                      Nạp game bằng mã thẻ hay nạp trực tiếp?
+                    </h3>
+                    <time class="mt-1.5 text-xs text-[#6B7280]">4 tháng 8, 2026</time>
+                  </div></a
+                ><a
+                  class="group flex flex-col overflow-hidden rounded-2xl border border-cardon-border bg-white shadow-card transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md"
+                  href="https://cardon.vn/tin-tuc/the-game/mua-the-garena-online-nhanh-tien-va-an-toan"
+                  ><div class="relative aspect-[16/10] overflow-hidden rounded-t-xl bg-cardon-light">
+                    <img
+                      alt="1. Mua thẻ Garena online và cách nhận mã"
+                      class="object-cover absolute inset-0 h-full w-full text-transparent"
+                      decoding="sync"
+                      height="174"
+                      src="./images/news-1-mua-the-garena-online-va-cach-nhan-ma.webp"
+                      width="278"
+                    />
+                  </div>
+                  <div class="flex flex-1 flex-col p-3">
+                    <span
+                      class="mb-2 inline-flex w-fit rounded-md px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white bg-cardon-blue news-badge news-badge"
+                      >Thẻ game</span
+                    >
+                    <h3
+                      class="line-clamp-2 text-sm font-semibold leading-snug text-cardon-navy group-hover:text-cardon-blue"
+                    >
+                      1. Mua thẻ Garena online và cách nhận mã
+                    </h3>
+                    <time class="mt-1.5 text-xs text-[#6B7280]">3 tháng 10, 2026</time>
+                  </div></a
+                ><a
+                  class="group flex flex-col overflow-hidden rounded-2xl border border-cardon-border bg-white shadow-card transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md"
+                  href="https://cardon.vn/tin-tuc/the-game/mua-the-zing-online-nhanh-tien-va-de-kiem-tra"
+                  ><div class="relative aspect-[16/10] overflow-hidden rounded-t-xl bg-cardon-light">
+                    <img
+                      alt="Mua thẻ Zing online nhanh, tiện và dễ kiểm tra"
+                      class="object-cover absolute inset-0 h-full w-full text-transparent"
+                      decoding="sync"
+                      height="174"
+                      src="./images/news-mua-the-zing-online-nhanh-tien-va-de-kiem-.webp"
+                      width="278"
+                    />
+                  </div>
+                  <div class="flex flex-1 flex-col p-3">
+                    <span
+                      class="mb-2 inline-flex w-fit rounded-md px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white bg-cardon-blue news-badge news-badge"
+                      >Thẻ game</span
+                    >
+                    <h3
+                      class="line-clamp-2 text-sm font-semibold leading-snug text-cardon-navy group-hover:text-cardon-blue"
+                    >
+                      Mua thẻ Zing online nhanh, tiện và dễ kiểm tra
+                    </h3>
+                    <time class="mt-1.5 text-xs text-[#6B7280]">2 tháng 10, 2026</time>
+                  </div></a
+                ><a
+                  class="group flex flex-col overflow-hidden rounded-2xl border border-cardon-border bg-white shadow-card transition-all duration-200 hover:-translate-y-px hover:border-cardon-blue/40 hover:shadow-md"
+                  href="https://cardon.vn/tin-tuc/the-game/chon-menh-gia-the-game-bao-nhieu-la-vua-du"
+                  ><div class="relative aspect-[16/10] overflow-hidden rounded-t-xl bg-cardon-light">
+                    <img
+                      alt="Chọn Mệnh Giá Thẻ Game Bao Nhiêu Là Vừa Đủ?"
+                      class="object-cover absolute inset-0 h-full w-full text-transparent"
+                      decoding="sync"
+                      height="174"
+                      src="./images/news-chon-menh-gia-the-game-bao-nhieu-la-vua-u.webp"
+                      width="278"
+                    />
+                  </div>
+                  <div class="flex flex-1 flex-col p-3">
+                    <span
+                      class="mb-2 inline-flex w-fit rounded-md px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white bg-cardon-blue news-badge news-badge"
+                      >Thẻ game</span
+                    >
+                    <h3
+                      class="line-clamp-2 text-sm font-semibold leading-snug text-cardon-navy group-hover:text-cardon-blue"
+                    >
+                      Chọn Mệnh Giá Thẻ Game Bao Nhiêu Là Vừa Đủ?
+                    </h3>
+                    <time class="mt-1.5 text-xs text-[#6B7280]">21 tháng 9, 2026</time>
+                  </div></a
+                >
+              </div>
+            </section>
+            <section class="subtle-section section-guides" id="guides">
+              <h2 class="text-lg font-bold text-cardon-navy">Hướng dẫn nên đọc</h2>
+              <p class="mt-1 text-sm text-cardon-gray">
+                Bài viết hữu ích giúp chọn sản phẩm và tránh lỗi khi mua / nạp trên CardOn.
+              </p>
+              <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+                <li>
+                  <a
+                    class="block rounded-xl border border-cardon-border px-3 py-2.5 text-sm font-medium text-cardon-navy transition-colors hover:border-cardon-blue/40 hover:text-cardon-blue"
+                    href="https://cardon.vn/tin-tuc/the-game/nap-game-bang-ma-the-hay-nap-truc-tiep"
+                    >Nạp game: mã thẻ hay nạp trực tiếp?</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="block rounded-xl border border-cardon-border px-3 py-2.5 text-sm font-medium text-cardon-navy transition-colors hover:border-cardon-blue/40 hover:text-cardon-blue"
+                    href="https://cardon.vn/tin-tuc/the-dien-thoai/mua-the-viettel-khong-can-ra-cua-hang"
+                    >Mua thẻ Viettel online</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="block rounded-xl border border-cardon-border px-3 py-2.5 text-sm font-medium text-cardon-navy transition-colors hover:border-cardon-blue/40 hover:text-cardon-blue"
+                    href="https://cardon.vn/tin-tuc/nap-cuoc-dien-thoai/nap-tien-dien-thoai-online-co-an-toan-khong"
+                    >Nạp tiền online có an toàn không?</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="block rounded-xl border border-cardon-border px-3 py-2.5 text-sm font-medium text-cardon-navy transition-colors hover:border-cardon-blue/40 hover:text-cardon-blue"
+                    href="https://cardon.vn/tin-tuc/huong-dan/cach-tranh-lua-dao-khi-mua-the-game-online"
+                    >Tránh lừa đảo khi mua thẻ game</a
+                  >
+                </li>
+              </ul>
+            </section>
+            <section aria-labelledby="steps-title" class="subtle-section section-steps" id="steps-guide">
+              <div class="steps-band">
+                <div class="steps-heading">
+                  <span>ĐƠN GIẢN · DỄ THỰC HIỆN</span>
+                  <h2 id="steps-title">Cách đổi thẻ cào sang tiền mặt chỉ với 3 bước</h2>
+                  <p>Hướng dẫn quy trình tham khảo · Bản giao diện chưa xử lý giao dịch thực tế</p>
+                </div>
+                <div class="steps-grid">
+                  <article class="step-card">
+                    <span class="step-number">Bước 01</span>
+                    <h3>Chọn loại thẻ &amp; nhập thông tin</h3>
+                    <p>
+                      Chọn nhà mạng, mệnh giá, sau đó nhập mã nạp (PIN) và số serial. Kiểm tra lại thông
+                      tin trước khi gửi.
+                    </p>
+                  </article>
+                  <article class="step-card">
+                    <span class="step-number">Bước 02</span>
+                    <h3>Gửi thẻ &amp; kiểm tra trạng thái</h3>
+                    <p>
+                      Xác nhận điều khoản và gửi thông tin thẻ. Khi dịch vụ được kết nối, bạn có thể theo
+                      dõi kết quả xử lý.
+                    </p>
+                  </article>
+                  <article class="step-card">
+                    <span class="step-number">Bước 03</span>
+                    <h3>Nhận tiền hoặc chọn dịch vụ</h3>
+                    <p>
+                      Sau khi giao dịch được xác nhận, tiếp tục theo phương thức nhận tiền hoặc dịch vụ
+                      đã chọn.
+                    </p>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <section
+              aria-labelledby="popular-title"
+              class="subtle-section section-popular"
+              id="popular-services"
+            >
+              <div class="popular-services">
+                <div class="popular-services-heading">
+                  <span class="help-eyebrow">KHÁM PHÁ DỊCH VỤ PHÙ HỢP VỚI BẠN</span>
+                  <h2 id="popular-title">Dịch vụ đổi thẻ &amp; nạp game phổ biến</h2>
+                </div>
+                <div class="service-pills">
+                  <a href="#exchange-title">Đổi thẻ Viettel</a><a href="#exchange-title">Đổi nhiều thẻ</a
+                  ><a href="#bang-phi">Bảng phí đổi thẻ cào</a
+                  ><a href="https://cardon.vn/the-game">Thẻ Garena</a
+                  ><a href="https://cardon.vn/the-game">Thẻ Zing</a
+                  ><a href="https://cardon.vn/the-game">Thẻ Vcoin</a
+                  ><a href="https://cardon.vn/the-dien-thoai">Thẻ điện thoại</a
+                  ><a href="https://cardon.vn/the-game">Nạp game trực tiếp</a>
+                </div>
+              </div>
+            </section>
+            <section aria-labelledby="why-title" class="subtle-section section-why" id="why-cardon">
+              <div class="why-inner">
+                <span class="help-eyebrow">CARDON · THẾ GIỚI SỐ</span>
+                <h2 id="why-title">Mọi dịch vụ số, trong một nơi.</h2>
+                <p>
+                  Từ thẻ điện thoại, thẻ game đến nạp game trực tiếp — lựa chọn dịch vụ theo nhu cầu của
+                  bạn.
+                </p>
+                <ul>
+                  <li>
+                    <span aria-hidden="true">✓</span>
+                    <div>
+                      <strong>Dịch vụ đa dạng</strong>
+                      <p>Khám phá thẻ game, thẻ điện thoại và nạp game trực tiếp tiện lợi.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <span aria-hidden="true">✓</span>
+                    <div>
+                      <strong>Thông tin dễ tra cứu</strong>
+                      <p>Bảng phí và hướng dẫn được đặt ngay trên trang để tiện tham khảo.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <span aria-hidden="true">✓</span>
+                    <div>
+                      <strong>Hỗ trợ thuận tiện</strong>
+                      <p>Truy cập trang liên hệ hoặc nút hỗ trợ nhanh khi cần trợ giúp.</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </section>
+            <section aria-labelledby="faq-title" class="subtle-section section-faq" id="faq">
+              <div class="help-questions">
+                <div class="faq-heading-row">
+                  <div class="faq-heading-text">
+                    <span class="help-eyebrow">GIẢI ĐÁP THẮC MẮC</span>
+                    <h2 id="faq-title">Câu hỏi thường gặp</h2>
+                  </div>
+                  <a class="section-link" href="https://cardon.vn/the-game">Xem tất cả →</a>
+                </div>
+                <div class="help-accordion">
+                  <div class="help-item">
+                    <button aria-controls="help-answer-0" aria-expanded="true" data-faq="" type="button">
+                      <span>Đổi thẻ cào sang tiền mặt mất phí bao nhiêu?</span
+                      ><span aria-hidden="true">−</span>
+                    </button>
+                    <div class="faq-answer" id="help-answer-0">
+                      Bạn có thể xem mức phí theo loại thẻ và mệnh giá trong
+                      <a href="#bang-phi">bảng phí đổi thẻ cào</a> phía trên. Số liệu hiện tại được chép
+                      từ ảnh tham khảo, chưa phải dữ liệu giao dịch trực tiếp.
+                    </div>
+                  </div>
+                  <div class="help-item">
+                    <button
+                      aria-controls="help-answer-1"
+                      aria-expanded="false"
+                      data-faq=""
+                      type="button"
+                    >
+                      <span>Nhập sai mệnh giá thẻ cào thì xử lý thế nào?</span
+                      ><span aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-answer" hidden="" id="help-answer-1">
+                      Hãy kiểm tra kỹ mệnh giá, mã nạp và serial trước khi gửi. Bản giao diện này chưa xử
+                      lý giao dịch hay áp dụng phí phạt; quy định thực tế cần được xác nhận trước khi sử
+                      dụng.
+                    </div>
+                  </div>
+                  <div class="help-item">
+                    <button
+                      aria-controls="help-answer-2"
+                      aria-expanded="false"
+                      data-faq=""
+                      type="button"
+                    >
+                      <span>CardOn hỗ trợ những loại thẻ nào?</span><span aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-answer" hidden="" id="help-answer-2">
+                      Trang có các dịch vụ thẻ điện thoại, thẻ game và nạp game. Bạn có thể xem các liên
+                      kết dịch vụ phía trên; form đổi thẻ hiện là bản minh họa với lựa chọn Viettel.
+                    </div>
+                  </div>
+                  <div class="help-item">
+                    <button
+                      aria-controls="help-answer-3"
+                      aria-expanded="false"
+                      data-faq=""
+                      type="button"
+                    >
+                      <span>Tôi có thể đổi thẻ sang mã thẻ điện thoại hoặc thẻ game khác không?</span
+                      ><span aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-answer" hidden="" id="help-answer-3">
+                      Bạn có thể xem danh mục
+                      <a href="https://cardon.vn/the-dien-thoai">thẻ điện thoại</a> và
+                      <a href="https://cardon.vn/the-game">thẻ game</a>. Chức năng đổi trực tiếp sang mã
+                      thẻ khác chưa được kết nối trong tệp HTML này.
+                    </div>
+                  </div>
+                  <div class="help-item">
+                    <button
+                      aria-controls="help-answer-4"
+                      aria-expanded="false"
+                      data-faq=""
+                      type="button"
+                    >
+                      <span>Làm sao để liên hệ khi cần hỗ trợ?</span><span aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-answer" hidden="" id="help-answer-4">
+                      Bạn có thể xem
+                      <a href="https://cardon.vn/lien-he">thông tin liên hệ CardOn</a> hoặc mở nút hỗ trợ
+                      nhanh trên trang để chọn kênh liên hệ.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+      <footer class="mt-auto border-t border-cardon-border bg-[#0B0F0C] pb-20 text-white md:pb-0">
+        <div class="border-t border-white/10 bg-[#111827]">
+          <div class="site-container py-10 lg:py-12">
+            <div class="lg:hidden">
+              <div class="mb-8">
+                <div class="min-w-0">
+                  <div class="mb-4">
+                    <a
+                      class="relative inline-block h-8 w-[min(180px,48vw)] shrink-0 sm:h-9 sm:w-[200px]"
+                      href="#"
+                      ><img
+                        alt="CardOn.vn"
+                        class="object-contain object-left absolute inset-0 h-full w-full text-transparent [filter:hue-rotate(235deg)_saturate(1.6)]"
+                        decoding="sync"
+                        src="./images/cardon-vn-2.png"
+                    /></a>
+                  </div>
+                  <ul class="mt-4 max-w-md space-y-2.5 text-sm leading-relaxed text-white/70">
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="https://cardon.vn/gioi-thieu"
+                        >CÔNG TY TNHH GIẢI PHÁP KEYON</a
+                      >
+                    </li>
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="https://cardon.vn/gioi-thieu"
+                        >MST: 0111555889</a
+                      >
+                    </li>
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="https://cardon.vn/lien-he"
+                        >Địa chỉ: VP905, Tầng 9 (sàn VP), Khối C, Tòa nhà Hồ Gươm Plaza, Số 102 Phố Trần
+                        Phú, Phường Hà Đông, TP Hà Nội</a
+                      >
+                    </li>
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="mailto:support.cardon@gmail.com"
+                        >Email: support.cardon@gmail.com</a
+                      >
+                    </li>
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="tel:0984877066"
+                        >Hotline: 0984877066</a
+                      >
+                    </li>
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="https://cardon.vn/lien-he"
+                        >Thời gian làm việc: 08:00 - 22:00 (T2-CN)</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="border-t border-white/10 lg:hidden">
+                <div class="border-b border-white/10">
+                  <button
+                    aria-expanded="false"
+                    class="flex min-h-12 w-full items-center justify-between gap-3 py-3 text-left text-sm font-semibold text-white"
+                    data-footer-toggle=""
+                    type="button"
+                  >
+                    Chính sách<svg
+                      aria-hidden="true"
+                      class="shrink-0 text-white/50 transition-transform duration-200"
+                      fill="none"
+                      height="18"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      viewbox="0 0 24 24"
+                      width="18"
+                    >
+                      <path d="m6 9 6 6 6-6"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="border-b border-white/10">
+                  <button
+                    aria-expanded="false"
+                    class="flex min-h-12 w-full items-center justify-between gap-3 py-3 text-left text-sm font-semibold text-white"
+                    data-footer-toggle=""
+                    type="button"
+                  >
+                    Về Cardon<svg
+                      aria-hidden="true"
+                      class="shrink-0 text-white/50 transition-transform duration-200"
+                      fill="none"
+                      height="18"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      viewbox="0 0 24 24"
+                      width="18"
+                    >
+                      <path d="m6 9 6 6 6-6"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="border-b border-white/10">
+                  <button
+                    aria-expanded="false"
+                    class="flex min-h-12 w-full items-center justify-between gap-3 py-3 text-left text-sm font-semibold text-white"
+                    data-footer-toggle=""
+                    type="button"
+                  >
+                    Hỗ trợ<svg
+                      aria-hidden="true"
+                      class="shrink-0 text-white/50 transition-transform duration-200"
+                      fill="none"
+                      height="18"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      viewbox="0 0 24 24"
+                      width="18"
+                    >
+                      <path d="m6 9 6 6 6-6"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="footer-links hidden items-start gap-x-8 gap-y-8 lg:grid lg:grid-cols-[minmax(15rem,1.3fr)_minmax(14rem,1.45fr)_minmax(9rem,0.9fr)_minmax(8.5rem,0.85fr)]"
+            >
+              <div class="min-w-0">
+                <div class="mb-4">
+                  <a
+                    class="relative inline-block h-8 w-[min(180px,48vw)] shrink-0 sm:h-9 sm:w-[200px]"
+                    href="#"
+                    ><img
+                      alt="CardOn.vn"
+                      class="object-contain object-left absolute inset-0 h-full w-full text-transparent [filter:hue-rotate(235deg)_saturate(1.6)]"
+                      decoding="sync"
+                      height="36"
+                      src="./images/cardon-vn-2.png"
+                      width="200"
+                  /></a>
+                </div>
+                <ul class="mt-4 max-w-md space-y-2.5 text-sm leading-relaxed text-white/70">
+                  <li class="min-w-0">
+                    <a
+                      class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                      href="https://cardon.vn/gioi-thieu"
+                      >CÔNG TY TNHH GIẢI PHÁP KEYON</a
+                    >
+                  </li>
+                  <li class="min-w-0">
+                    <a
+                      class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                      href="https://cardon.vn/gioi-thieu"
+                      >MST: 0111555889</a
+                    >
+                  </li>
+                  <li class="min-w-0">
+                    <a
+                      class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                      href="https://cardon.vn/lien-he"
+                      >Địa chỉ: VP905, Tầng 9 (sàn VP), Khối C, Tòa nhà Hồ Gươm Plaza, Số 102 Phố Trần
+                      Phú, Phường Hà Đông, TP Hà Nội</a
+                    >
+                  </li>
+                  <li class="min-w-0">
+                    <a
+                      class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                      href="mailto:support.cardon@gmail.com"
+                      >Email: support.cardon@gmail.com</a
+                    >
+                  </li>
+                  <li class="min-w-0">
+                    <a
+                      class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                      href="tel:0984877066"
+                      >Hotline: 0984877066</a
+                    >
+                  </li>
+                  <li class="min-w-0">
+                    <a
+                      class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                      href="https://cardon.vn/lien-he"
+                      >Thời gian làm việc: 08:00 - 22:00 (T2-CN)</a
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div class="min-w-0">
+                <div class="min-w-0">
+                  <p class="mb-3 text-sm font-semibold text-white">Chính sách</p>
+                  <ul class="space-y-2.5 text-sm">
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="https://cardon.vn/dieu-khoan-su-dung"
+                        >Điều khoản sử dụng</a
+                      >
+                    </li>
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="https://cardon.vn/chinh-sach-bao-mat"
+                        >Chính sách bảo mật</a
+                      >
+                    </li>
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="https://cardon.vn/chinh-sach-hoan-tien"
+                        >Chính sách hoàn tiền</a
+                      >
+                    </li>
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="https://cardon.vn/chinh-sach-thanh-toan"
+                        >Chính sách thanh toán</a
+                      >
+                    </li>
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="https://cardon.vn/chinh-sach-khieu-nai"
+                        >Chính sách khiếu nại</a
+                      >
+                    </li>
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="https://cardon.vn/quy-che-hoat-dong"
+                        >Quy chế hoạt động</a
+                      >
+                    </li>
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="https://cardon.vn/chinh-sach-gia"
+                        >Chính sách giá</a
+                      >
+                    </li>
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="https://cardon.vn/chinh-sach-giao-hang-dien-tu"
+                        >Chính sách giao hàng điện tử</a
+                      >
+                    </li>
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="https://cardon.vn/chinh-sach-cung-cap-dich-vu"
+                        >Chính sách cung cấp dịch vụ số</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="min-w-0">
+                <div class="min-w-0">
+                  <p class="mb-3 text-sm font-semibold text-white">Về Cardon</p>
+                  <ul class="space-y-2.5 text-sm">
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="https://cardon.vn/gioi-thieu"
+                        >Giới thiệu</a
+                      >
+                    </li>
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="https://cardon.vn/tin-tuc"
+                        >Tin tức</a
+                      >
+                    </li>
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="https://cardon.vn/huong-dan"
+                        >Hướng dẫn</a
+                      >
+                    </li>
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="https://cardon.vn/khuyen-mai"
+                        >Khuyến mãi</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="min-w-0">
+                <div class="min-w-0">
+                  <p class="mb-3 text-sm font-semibold text-white">Hỗ trợ</p>
+                  <ul class="space-y-2.5 text-sm">
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="https://cardon.vn/tro-giup"
+                        >Các câu hỏi thường gặp</a
+                      >
+                    </li>
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="https://cardon.vn/tra-cuu-don-hang"
+                        >Tra cứu đơn hàng</a
+                      >
+                    </li>
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="https://cardon.vn/tai-khoan/ho-tro"
+                        >Phiếu hỗ trợ</a
+                      >
+                    </li>
+                    <li class="min-w-0">
+                      <a
+                        class="inline-block text-white/70 transition hover:text-cardon-orange hover:underline hover:underline-offset-4 break-words"
+                        href="https://cardon.vn/lien-he"
+                        >Liên hệ</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="border-t border-white/10">
+            <div
+              class="site-container flex flex-col gap-3 py-3.5 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center lg:gap-6"
+            >
+              <div class="flex items-center justify-start gap-2.5 lg:hidden">
+                <a
+                  aria-label="Đã thông báo Bộ Công Thương"
+                  class="relative block shrink-0 overflow-hidden p-0 h-9 aspect-[220/86]"
+                  href="http://online.gov.vn/nen-tang/6296a599-400a-4628-a0c2-31ef7e53b922"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  ><img
+                    alt="Đã thông báo Bộ Công Thương"
+                    class="absolute inset-y-0 h-full w-auto max-w-none left-[-4.54545%]"
+                    decoding="sync"
+                    height="86"
+                    src="./images/a-thong-bao-bo-cong-thuong.png"
+                    width="230"
+                /></a>
+                <div aria-label="Mạng xã hội" class="flex items-center gap-2.5">
+                  <a
+                    aria-label="Facebook"
+                    class="inline-flex h-9 w-9 items-center justify-center rounded-full border transition border-[#1877F2]/40 bg-[#1877F2]/15 text-[#1877F2] hover:bg-[#1877F2]/25"
+                    href="https://www.facebook.com/cardongame/"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    ><svg
+                      aria-hidden="true"
+                      fill="currentColor"
+                      height="15"
+                      viewbox="0 0 24 24"
+                      width="15"
+                    >
+                      <path
+                        d="M14 8h3V5h-3c-2.2 0-4 1.8-4 4v2H7v3h3v7h3v-7h3l1-3h-4V9c0-.6.4-1 1-1z"
+                      ></path></svg></a
+                  ><a
+                    aria-label="Zalo"
+                    class="inline-flex h-9 w-9 items-center justify-center rounded-full border transition border-[#0068FF]/40 bg-[#0068FF]/15 text-[11px] font-bold text-[#0068FF] hover:bg-[#0068FF]/25"
+                    href="https://zalo.me/0984877066"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    >Zalo</a
+                  ><a
+                    aria-label="Telegram"
+                    class="inline-flex h-9 w-9 items-center justify-center rounded-full border transition border-[#229ED9]/40 bg-[#229ED9]/15 text-[#229ED9] hover:bg-[#229ED9]/25"
+                    href="https://t.me/cardoncare"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    ><svg
+                      aria-hidden="true"
+                      fill="currentColor"
+                      height="15"
+                      viewbox="0 0 24 24"
+                      width="15"
+                    >
+                      <path
+                        d="M11.9 2C6.4 2 2 6.4 2 11.9c0 5.5 4.4 9.9 9.9 9.9 5.5 0 9.9-4.4 9.9-9.9C21.8 6.4 17.4 2 11.9 2zm4.6 6.8-1.5 7.2c-.1.5-.4.6-.8.4l-2.3-1.7-1.1 1.1c-.1.1-.3.3-.5.3l.2-2.4 4.3-3.9c.2-.2 0-.3-.3-.1l-5.3 3.3-2.3-.7c-.5-.2-.5-.5.1-.7l8.9-3.4c.4-.2.8.1.6.6z"
+                      ></path></svg
+                  ></a>
+                </div>
+              </div>
+              <span class="min-w-0 text-xs leading-relaxed text-white/50 lg:justify-self-start"
+                >© 2026 CÔNG TY TNHH GIẢI PHÁP KEYON. Bản quyền thuộc CardOn.vn</span
+              ><a
+                aria-label="Đã thông báo Bộ Công Thương"
+                class="relative block shrink-0 overflow-hidden p-0 h-10 hidden justify-self-center lg:block aspect-[220/86]"
+                href="http://online.gov.vn/nen-tang/6296a599-400a-4628-a0c2-31ef7e53b922"
+                rel="noopener noreferrer"
+                target="_blank"
+                ><img
+                  alt="Đã thông báo Bộ Công Thương"
+                  class="absolute inset-y-0 h-full w-auto max-w-none left-[-4.54545%]"
+                  decoding="sync"
+                  height="86"
+                  src="./images/a-thong-bao-bo-cong-thuong.png"
+                  width="230"
+              /></a>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-2 lg:justify-self-end">
+                <nav
+                  aria-label="Liên hệ nhanh"
+                  class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-5"
+                >
+                  <a
+                    class="text-white/50 transition hover:text-white hover:underline hover:underline-offset-4"
+                    href="mailto:support.cardon@gmail.com"
+                    >support.cardon@gmail.com</a
+                  ><span aria-hidden="true" class="text-white/25">·</span
+                  ><a
+                    class="text-white/50 transition hover:text-white hover:underline hover:underline-offset-4"
+                    href="https://cardon.vn/tro-giup"
+                    >Hỗ trợ</a
+                  ><span aria-hidden="true" class="text-white/25">·</span
+                  ><a
+                    class="text-white/50 transition hover:text-white hover:underline hover:underline-offset-4"
+                    href="https://cardon.vn/lien-he"
+                    >Liên hệ</a
+                  >
+                </nav>
+                <div class="hidden lg:block">
+                  <div aria-label="Mạng xã hội" class="flex items-center gap-2.5">
+                    <a
+                      aria-label="Facebook"
+                      class="inline-flex h-9 w-9 items-center justify-center rounded-full border transition border-[#1877F2]/40 bg-[#1877F2]/15 text-[#1877F2] hover:bg-[#1877F2]/25"
+                      href="https://www.facebook.com/cardongame/"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      ><svg
+                        aria-hidden="true"
+                        fill="currentColor"
+                        height="15"
+                        viewbox="0 0 24 24"
+                        width="15"
+                      >
+                        <path
+                          d="M14 8h3V5h-3c-2.2 0-4 1.8-4 4v2H7v3h3v7h3v-7h3l1-3h-4V9c0-.6.4-1 1-1z"
+                        ></path></svg></a
+                    ><a
+                      aria-label="Zalo"
+                      class="inline-flex h-9 w-9 items-center justify-center rounded-full border transition border-[#0068FF]/40 bg-[#0068FF]/15 text-[11px] font-bold text-[#0068FF] hover:bg-[#0068FF]/25"
+                      href="https://zalo.me/0984877066"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      >Zalo</a
+                    ><a
+                      aria-label="Telegram"
+                      class="inline-flex h-9 w-9 items-center justify-center rounded-full border transition border-[#229ED9]/40 bg-[#229ED9]/15 text-[#229ED9] hover:bg-[#229ED9]/25"
+                      href="https://t.me/cardoncare"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      ><svg
+                        aria-hidden="true"
+                        fill="currentColor"
+                        height="15"
+                        viewbox="0 0 24 24"
+                        width="15"
+                      >
+                        <path
+                          d="M11.9 2C6.4 2 2 6.4 2 11.9c0 5.5 4.4 9.9 9.9 9.9 5.5 0 9.9-4.4 9.9-9.9C21.8 6.4 17.4 2 11.9 2zm4.6 6.8-1.5 7.2c-.1.5-.4.6-.8.4l-2.3-1.7-1.1 1.1c-.1.1-.3.3-.5.3l.2-2.4 4.3-3.9c.2-.2 0-.3-.3-.1l-5.3 3.3-2.3-.7c-.5-.2-.5-.5.1-.7l8.9-3.4c.4-.2.8.1.6.6z"
+                        ></path></svg
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <span></span>
+      <nav
+        class="fixed bottom-0 left-0 right-0 z-50 md:hidden border-t border-slate-200/90 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-10px_28px_rgba(15,23,42,0.08)]"
+      >
+        <ul class="mx-auto flex h-16 max-w-site items-stretch justify-between gap-0 px-1">
+          <li class="flex min-w-0 flex-1 basis-0">
+            <a
+              aria-current="page"
+              class="relative flex h-16 w-full min-w-0 flex-col items-center justify-center gap-1 px-0.5 transition-colors active:bg-cardon-light/60"
+              href="#"
+              ><span
+                class="absolute top-0 left-1/2 h-[3px] w-7 -translate-x-1/2 rounded-full bg-cardon-blue"
+              ></span
+              ><span
+                aria-hidden="true"
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[22px] leading-none transition bg-cardon-blue/10 text-cardon-blue shadow-sm shadow-cardon-blue/10"
+                >🏠</span
+              ><span
+                class="w-full max-w-full px-0.5 text-center text-[10px] leading-tight break-words [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden tracking-tight font-bold text-cardon-blue"
+                >Trang chủ</span
+              ></a
+            >
+          </li>
+          <li class="flex min-w-0 flex-1 basis-0">
+            <a
+              class="relative flex h-16 w-full min-w-0 flex-col items-center justify-center gap-1 px-0.5 transition-colors active:bg-cardon-light/60"
+              href="#popular-services"
+              ><span
+                aria-hidden="true"
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[22px] leading-none transition text-slate-500 grayscale-[0.35]"
+                >📶</span
+              ><span
+                class="w-full max-w-full px-0.5 text-center text-[10px] leading-tight break-words [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden tracking-tight font-medium text-slate-500"
+                >Nạp game</span
+              ></a
+            >
+          </li>
+          <li class="flex min-w-0 flex-1 basis-0">
+            <a
+              class="relative flex h-16 w-full min-w-0 flex-col items-center justify-center gap-1 px-0.5 transition-colors active:bg-cardon-light/60"
+              href="https://cardon.vn/the-game"
+              ><span
+                aria-hidden="true"
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[22px] leading-none transition text-slate-500 grayscale-[0.35]"
+                >🎮</span
+              ><span
+                class="w-full max-w-full px-0.5 text-center text-[10px] leading-tight break-words [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden tracking-tight font-medium text-slate-500"
+                >Thẻ game</span
+              ></a
+            >
+          </li>
+          <li class="flex min-w-0 flex-1 basis-0">
+            <a
+              class="relative flex h-16 w-full min-w-0 flex-col items-center justify-center gap-1 px-0.5 transition-colors active:bg-cardon-light/60"
+              href="https://cardon.vn/the-dien-thoai"
+              ><span
+                aria-hidden="true"
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[22px] leading-none transition text-slate-500 grayscale-[0.35]"
+                >💳</span
+              ><span
+                class="w-full max-w-full px-0.5 text-center text-[10px] leading-tight break-words [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden tracking-tight font-medium text-slate-500"
+                >Thẻ ĐT</span
+              ></a
+            >
+          </li>
+          <li class="flex min-w-0 flex-1 basis-0">
+            <button
+              class="relative flex h-16 w-full min-w-0 flex-col items-center justify-center gap-1 px-0.5 transition-colors active:bg-cardon-light/60"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[22px] leading-none transition text-slate-500 grayscale-[0.35]"
+                >👤</span
+              ><span
+                class="w-full max-w-full px-0.5 text-center text-[10px] leading-tight break-words [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden tracking-tight font-medium text-slate-500"
+                >Tài khoản</span
+              >
+            </button>
+          </li>
+        </ul>
+      </nav>
+      <div
+        class="quick-support-wrap fixed right-4 z-[60] flex flex-col items-end gap-2.5 md:right-8 bottom-[calc(7rem+env(safe-area-inset-bottom))] md:bottom-8"
+      >
+        <div aria-hidden="true" inert class="flex flex-col items-end gap-2" id="_R_1nb_">
+          <a
+            aria-label="Gọi điện"
+            class="inline-flex min-h-10 items-center gap-2 rounded-full border border-cardon-border bg-white py-2 pl-2.5 pr-3 text-[13px] font-semibold shadow-card transition duration-200 ease-out hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cardon-blue pointer-events-none translate-y-2 scale-95 opacity-0 text-[#8B1A2B] delay-0"
+            href="tel:0984877066"
+            tabindex="-1"
+            title="Gọi điện"
+            ><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18">
+              <path
+                d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .7-.2 1L6.6 10.8z"
+                fill="currentColor"
+              ></path></svg
+            ><span>Gọi điện</span></a
+          ><a
+            aria-label="Zalo"
+            class="inline-flex min-h-10 items-center gap-2 rounded-full border border-cardon-border bg-white py-2 pl-2.5 pr-3 text-[13px] font-semibold shadow-card transition duration-200 ease-out hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cardon-blue pointer-events-none translate-y-2 scale-95 opacity-0 text-[#0068FF] delay-0"
+            href="https://zalo.me/0984877066"
+            rel="noopener noreferrer"
+            tabindex="-1"
+            target="_blank"
+            title="Zalo"
+            ><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18">
+              <path
+                d="M12 2C6.5 2 2 6.1 2 11.2c0 2.9 1.5 5.5 3.8 7.2V22l3.5-1.9c.9.2 1.8.4 2.7.4 5.5 0 10-4.1 10-9.3S17.5 2 12 2zm4.4 11.8-1.4 1.4c-1.7 1.2-3.9-.3-5.3-1.7s-2.9-3.6-1.7-5.3l1.4-1.4c.3-.3.7-.3 1 0l1.5 1.5c.3.3.3.7 0 1l-.7.7c-.2.2-.2.4 0 .7.8 1.2 1.8 2.2 3 3 .2.2.5.2.7 0l.7-.7c.3-.3.7-.3 1 0l1.5 1.5c.2.3.2.7-.2 1z"
+                fill="currentColor"
+              ></path></svg
+            ><span>Zalo</span></a
+          ><a
+            aria-label="Facebook"
+            class="inline-flex min-h-10 items-center gap-2 rounded-full border border-cardon-border bg-white py-2 pl-2.5 pr-3 text-[13px] font-semibold shadow-card transition duration-200 ease-out hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cardon-blue pointer-events-none translate-y-2 scale-95 opacity-0 text-[#1877F2] delay-0"
+            href="https://m.me/cardongame"
+            rel="noopener noreferrer"
+            tabindex="-1"
+            target="_blank"
+            title="Facebook"
+            ><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18">
+              <path
+                d="M12 2C6.5 2 2 6.2 2 11.4c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.5 0 10-4.2 10-9.4S17.5 2 12 2zm1.1 12.6-2.5-2.7-4.9 2.7 5.4-5.7 2.6 2.7 4.8-2.7-5.4 5.7z"
+                fill="currentColor"
+              ></path></svg
+            ><span>Facebook</span></a
+          ><a
+            aria-label="Telegram"
+            class="inline-flex min-h-10 items-center gap-2 rounded-full border border-cardon-border bg-white py-2 pl-2.5 pr-3 text-[13px] font-semibold shadow-card transition duration-200 ease-out hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cardon-blue pointer-events-none translate-y-2 scale-95 opacity-0 text-[#229ED9] delay-0"
+            href="https://t.me/cardoncare"
+            rel="noopener noreferrer"
+            tabindex="-1"
+            target="_blank"
+            title="Telegram"
+            ><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18">
+              <path
+                d="M11.9 2C6.4 2 2 6.4 2 11.9c0 5.5 4.4 9.9 9.9 9.9 5.5 0 9.9-4.4 9.9-9.9C21.8 6.4 17.4 2 11.9 2zm4.6 6.8-1.5 7.2c-.1.5-.4.6-.8.4l-2.3-1.7-1.1 1.1c-.1.1-.3.3-.5.3l.2-2.4 4.3-3.9c.2-.2 0-.3-.3-.1l-5.3 3.3-2.3-.7c-.5-.2-.5-.5.1-.7l8.9-3.4c.4-.2.8.1.6.6z"
+                fill="currentColor"
+              ></path></svg
+            ><span>Telegram</span></a
+          >
+        </div>
+        <button
+          aria-controls="_R_1nb_"
+          aria-expanded="false"
+          aria-label="Mở hỗ trợ nhanh"
+          class="grid h-[52px] w-[52px] place-items-center rounded-full bg-emerald-600 text-white shadow-[0_12px_28px_rgba(5,122,85,0.35)] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 speed-dial-nudge hover:scale-105"
+          type="button"
+        >
+          <svg class="support-icon-chat" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>
+          <svg class="support-icon-close" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <script>
+      // Splash loading screen: fade out after a short, graceful reveal.
+      (() => {
+        const splash = document.getElementById("splash-screen");
+        if (!splash) return;
+        let done = false;
+        const hide = () => {
+          if (done) return;
+          done = true;
+          splash.classList.add("splash-hide");
+          setTimeout(() => splash.remove(), 450);
+        };
+        const start = () => setTimeout(hide, 1000);
+        if (document.readyState === "complete") start();
+        else window.addEventListener("load", start, { once: true });
+        setTimeout(hide, 2600); // fallback if a resource stalls
+      })();
+
+      // All interactions are standalone. Purchase, account and article links lead to CardOn.
+      const menuButton = document.querySelector('[aria-label="Mở menu"]');
+      const mobileMenu = document.getElementById("mobile-menu");
+      const mobileBackdrop = document.getElementById("mobile-nav-backdrop");
+      let previousOverflow = null;
+      function closeMobileMenu() {
+        mobileMenu.hidden = true;
+        mobileBackdrop.hidden = true;
+        menuButton?.setAttribute("aria-expanded", "false");
+        if (previousOverflow !== null) {
+          document.body.style.overflow = previousOverflow;
+          previousOverflow = null;
+        }
+      }
+      menuButton?.addEventListener("click", () => {
+        if (!mobileMenu.hidden) return closeMobileMenu();
+        mobileMenu.style.setProperty("--mobile-nav-top", `${menuButton.closest("header").getBoundingClientRect().bottom + 8}px`);
+        mobileMenu.hidden = false;
+        mobileBackdrop.hidden = false;
+        menuButton.setAttribute("aria-expanded", "true");
+        previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        mobileMenu.querySelector(".mobile-nav-close").focus();
+      });
+      mobileBackdrop.addEventListener("click", () => { closeMobileMenu(); menuButton?.focus(); });
+      mobileMenu.querySelector(".mobile-nav-close").addEventListener("click", () => { closeMobileMenu(); menuButton?.focus(); });
+      mobileMenu.addEventListener("keydown", (event) => {
+        if (event.key !== "Tab") return;
+        const controls = [...mobileMenu.querySelectorAll('a[href], button, summary')].filter((element) => element.getClientRects().length);
+        const first = controls[0], last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      });
+      mobileMenu.addEventListener("click", (event) => {
+        if (event.target.closest("a[href]")) closeMobileMenu();
+      });
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 1024) closeMobileMenu();
+      });
+      document.querySelectorAll("[data-faq]").forEach((button) =>
+        button.addEventListener("click", () => {
+          const answer = button.nextElementSibling;
+          answer.hidden = !answer.hidden;
+          button.setAttribute("aria-expanded", String(!answer.hidden));
+          button.lastElementChild.textContent = answer.hidden ? "+" : "−";
+        })
+      );
+      document.querySelectorAll("[data-footer-toggle]").forEach((button) =>
+        button.addEventListener("click", () => {
+          const list = button.nextElementSibling;
+          if (list) {
+            list.hidden = !list.hidden;
+            button.setAttribute("aria-expanded", String(!list.hidden));
+          }
+        })
+      );
+      const support = document.querySelector('[aria-label="Mở hỗ trợ nhanh"]');
+      support?.addEventListener("click", () => {
+        const panel = document.getElementById(support.getAttribute("aria-controls"));
+        const open = support.getAttribute("aria-expanded") !== "true";
+        support.setAttribute("aria-expanded", String(open));
+        panel.classList.toggle("support-open", open);
+        panel.inert = !open;
+        panel.setAttribute("aria-hidden", String(!open));
+        panel.querySelectorAll("a").forEach((a) => (a.tabIndex = open ? 0 : -1));
+      });
+      document.querySelectorAll("header button").forEach((button) => {
+        if (button.textContent.trim() === "EN")
+          button.addEventListener("click", () => (window.location.href = "https://cardon.vn/en"));
+      });
+      document
+        .querySelector("nav.fixed button")
+        ?.addEventListener("click", () => (window.location.href = "https://cardon.vn/login"));
+      const input = document.getElementById("home-search");
+      if (input) {
+        const form = input.closest("form");
+        const results = document.createElement("div");
+        results.id = "search-results";
+        results.hidden = true;
+        results.setAttribute("aria-live", "polite");
+        form.append(results);
+        const normalize = (s) =>
+          s
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d");
+        const catalogue = [
+          ...new Map(
+            [...document.querySelectorAll("main a[href]")].map((a) => [
+              a.href + "|" + a.textContent.trim(),
+              { label: a.textContent.trim(), href: a.href },
+            ])
+          ).values(),
+        ].filter((x) => x.label && x.label.length < 100 && !x.label.startsWith("Xem tất cả"));
+        function search() {
+          const query = input.value.trim();
+          results.replaceChildren();
+          if (!query) {
+            results.hidden = true;
+            return;
+          }
+          const hits = catalogue
+            .filter((x) => normalize(x.label).includes(normalize(query)))
+            .slice(0, 7);
+          if (hits.length) {
+            hits.forEach((x) => {
+              const a = document.createElement("a");
+              a.href = x.href;
+              a.textContent = x.label;
+              results.append(a);
+            });
+          } else {
+            const p = document.createElement("p");
+            p.textContent =
+              "Không tìm thấy sản phẩm phù hợp. Hãy thử tên game, nhà mạng hoặc điểm đến khác.";
+            results.append(p);
+          }
+          results.hidden = false;
+        }
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          search();
+        });
+        input.addEventListener("input", search);
+        document.querySelectorAll(".popular-search button").forEach((b) =>
+          b.addEventListener("click", () => {
+            input.value = b.textContent.trim();
+            search();
+            input.focus();
+          })
+        );
+        document.addEventListener("click", (e) => {
+          if (!form.contains(e.target)) results.hidden = true;
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          const _r = document.getElementById("search-results");
+          if (_r) _r.hidden = true;
+          const wasMenuOpen = !mobileMenu.hidden;
+          closeMobileMenu();
+          if (wasMenuOpen) menuButton?.focus();
+          if (support?.getAttribute("aria-expanded") === "true") support.click();
+        }
+      });
+
+      // Demonstration UI only: card details never leave this HTML page.
+      const singleFields = document.getElementById("single-fields"),
+        multiFields = document.getElementById("multi-fields");
+      const rowTemplate = singleFields.firstElementChild.cloneNode(true);
+      function selectExchangeTab(multi) {
+        document.getElementById("single-tab").setAttribute("aria-selected", String(!multi));
+        document.getElementById("multi-tab").setAttribute("aria-selected", String(multi));
+        document
+          .getElementById("exchange-body")
+          .setAttribute("aria-labelledby", multi ? "multi-tab" : "single-tab");
+        singleFields.hidden = multi;
+        singleFields.disabled = multi;
+        multiFields.hidden = !multi;
+        multiFields.disabled = !multi;
+        document.getElementById("exchange-feedback").hidden = true;
+      }
+      document.getElementById("single-tab").addEventListener("click", () => selectExchangeTab(false));
+      document.getElementById("multi-tab").addEventListener("click", () => selectExchangeTab(true));
+      singleFields.addEventListener("click", (e) => {
+        if (!e.target.closest(".row-add")) return;
+        const row = rowTemplate.cloneNode(true);
+        row.querySelectorAll("input").forEach((i) => (i.value = ""));
+        const remove = row.querySelector(".row-add");
+        remove.className = "row-remove";
+        remove.textContent = "× XÓA";
+        remove.setAttribute("aria-label", "Xóa dòng thẻ");
+        singleFields.append(row);
+      });
+      singleFields.addEventListener("click", (e) => {
+        const remove = e.target.closest(".row-remove");
+        if (remove) remove.closest(".exchange-row").remove();
+      });
+      document.getElementById("exchange-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const note = document.getElementById("exchange-feedback");
+        note.hidden = false;
+        note.textContent =
+          "Đây là bản giao diện minh họa. Mã thẻ chưa được gửi; chức năng đổi thẻ thực tế chưa được kết nối.";
+      });
+
+      document.querySelectorAll("[data-fee-brand]").forEach((button) =>
+        button.addEventListener("click", () => {
+          document
+            .querySelectorAll("[data-fee-brand]")
+            .forEach((b) => b.setAttribute("aria-selected", String(b === button)));
+          document.getElementById("fee-panel").setAttribute("aria-labelledby", button.id);
+          const viettel = button.dataset.feeBrand === "VIETTEL";
+          document.querySelector(".fee-table-scroll").hidden = !viettel;
+          const note = document.getElementById("fee-unavailable");
+          note.hidden = viettel;
+          note.textContent = "Chưa có bảng phí " + button.dataset.feeBrand + " trong ảnh tham khảo.";
+        })
+      );
+
+      singleFields.addEventListener("click", async (e) => {
+        const btn = e.target.closest(".paste-btn");
+        if (!btn) return;
+        const inp = btn.closest(".input-paste-wrap")?.querySelector("input");
+        if (!inp) return;
+        try {
+          const txt = await navigator.clipboard.readText();
+          if (txt) inp.value = txt.trim();
+        } catch {}
+        inp.focus();
+      });
+    </script>
+
+    <script>
+      // Luôn cuộn về đầu trang khi reload / mở lại trang
+      (function () {
+        if ("scrollRestoration" in history) {
+          history.scrollRestoration = "manual";
+        }
+        var toTop = function () {
+          window.scrollTo(0, 0);
+          document.documentElement.scrollTop = 0;
+          document.body.scrollTop = 0;
+        };
+        toTop();
+        window.addEventListener("beforeunload", toTop);
+        window.addEventListener("pageshow", function (e) {
+          if (e.persisted) toTop();
+        });
+        window.addEventListener("load", toTop);
+      })();
+    </script>
+  </body>
+</html>
